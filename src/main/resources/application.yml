@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: springai-jira-agent
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:jira_agent}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  ai:
+    model:
+      embedding: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.1
+      embedding:
+        options:
+          model: text-embedding-3-small
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: qwen2.5-coder:7b
+          temperature: 0.1
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+
+jira:
+  base-url: ${JIRA_BASE_URL}
+  email: ${JIRA_EMAIL}
+  api-token: ${JIRA_API_TOKEN}
+
+confluence:
+  base-url: ${CONFLUENCE_BASE_URL:${JIRA_BASE_URL}}
+  email: ${CONFLUENCE_EMAIL:${JIRA_EMAIL}}
+  api-token: ${CONFLUENCE_API_TOKEN:${JIRA_API_TOKEN}}
+
+github:
+  api-url: https://api.github.com
+  token: ${GITHUB_TOKEN}
+  owner: ${GITHUB_OWNER}
+  repo: ${GITHUB_REPO}
+  base-branch: main
+
+agent:
+  workspace-repo: /workspace/base-repo
+  llm:
+    primary-provider: ollama
+    primary-model: qwen2.5-coder:7b
+    escalation-provider: openai
+    escalation-model: gpt-4o
+    allowed-models:
+      ollama:
+        - qwen2.5-coder:7b
+        - deepseek-coder-v2
+        - llama3.1:8b
+      openai:
+        - gpt-4o
+        - gpt-4o-mini
+        - o3-mini
+  validation:
+    max-attempts: 2
+    timeout-minutes: 3
+  tokens:
+    max-per-prompt: 6000
+    max-per-task: 10000
+    min-output-reserve: 800
+    safety-buffer: 400
+    code-rag-ratio: 0.60
