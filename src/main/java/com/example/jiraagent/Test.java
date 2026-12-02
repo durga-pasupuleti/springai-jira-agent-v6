@@ -11,7 +11,7 @@ public class Test {
 	 * I’d implement my own Merge Sort in descending order, because it gives a reliable O(n log n) time complexity and doesn’t depend on any inbuilt sorting method.
 The only change is in the merge step: I compare elements so the larger value comes first, which naturally gives descending order.
 For space, merge sort uses an auxiliary array, so the complexity is O(n).
-If you want, I can write the full Java class now.
+
 	 * @param strings
 	 */
 	public static void main(String... strings ) {
